@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G&amp;J Perfume — Scent. Style. Signature.</title>
+<meta name="description" content="G&amp;J Perfume: niche fragrances built on the perfumer's pyramid — top, heart, and base.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-mark"></div>
+  <div class="loader-text">G&amp;J Perfume</div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <div class="brand-logo-wrap">
+      <a href="#" class="logo">
+        <img src="logo.jpeg" alt="G&amp;J Perfume — Scent. Style. Signature." class="logo-img">
+      </a>
+      <div class="brand-text">
+        <span class="site-title">G&amp;J Perfume</span>
+      </div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" id="wishlistToggle" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.4 8 2 4 6 4c2.2 0 3.6 1.2 4.5 2.6C11.4 5.2 12.8 4 15 4c4 0 5.6 4 4 7.7-2.5 4.6-10 9.3-10 9.3z"/></svg>
+      </button>
+      <button class="icon-btn" id="cartToggle" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L4 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="btn btn-outline" id="navbarAdminDashboardBtn" type="button" hidden>Admin Dashboard</button>
+      <button class="btn-login" id="accountToggle" type="button">Sign In</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search a scent, a mood, a memory…" autocomplete="off">
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-close" id="searchClose">Close ✕</div>
+  </div>
+</div>
+
+<!-- ACCOUNT MODAL -->
+<div class="account-overlay" id="accountOverlay" aria-hidden="true">
+  <section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <button class="account-close" id="accountClose" type="button" aria-label="Close account window">&times;</button>
+    <span class="eyebrow">G&amp;J Perfume</span>
+    <h2 id="accountTitle">Welcome back</h2>
+    <p class="account-intro" id="accountIntro">Sign in to your account to continue.</p>
+
+    <form class="account-form" id="signInForm" novalidate>
+      <label for="signInEmail">Gmail address</label>
+      <input id="signInEmail" type="email" autocomplete="email" placeholder="you@gmail.com" required>
+      <label for="signInPassword">Password</label>
+      <div class="password-field">
+        <input id="signInPassword" type="password" autocomplete="current-password" placeholder="Your password" required>
+        <button class="password-toggle" type="button" data-password-toggle="signInPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.75"/></svg></button>
+      </div>
+      <p class="account-message" id="signInMessage" role="status"></p>
+      <button class="btn btn-gold account-submit" type="submit">Sign In</button>
+      <p class="account-switch">New to G&amp;J? <button type="button" data-account-view="signup">Create an account</button></p>
+    </form>
+
+    <form class="account-form" id="signUpForm" novalidate hidden>
+      <label for="signUpName">Name</label>
+      <input id="signUpName" type="text" autocomplete="name" placeholder="Your name" required>
+      <label for="signUpEmail">Gmail address</label>
+      <input id="signUpEmail" type="email" autocomplete="email" placeholder="you@gmail.com" required>
+      <label for="signUpPassword">Password</label>
+      <div class="password-field">
+        <input id="signUpPassword" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+        <button class="password-toggle" type="button" data-password-toggle="signUpPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.75"/></svg></button>
+      </div>
+      <label for="signUpConfirmPassword">Confirm password</label>
+      <div class="password-field">
+        <input id="signUpConfirmPassword" type="password" autocomplete="new-password" placeholder="Repeat your password" required>
+        <button class="password-toggle" type="button" data-password-toggle="signUpConfirmPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.75"/></svg></button>
+      </div>
+      <p class="account-note">Each Gmail address can have one account. You may reuse a password on another Gmail address.</p>
+      <p class="account-message" id="signUpMessage" role="status"></p>
+      <button class="btn btn-gold account-submit" type="submit">Create Account</button>
+      <p class="account-switch">Already have an account? <button type="button" data-account-view="signin">Sign in</button></p>
+    </form>
+
+    <div class="account-signed-in" id="signedInView" hidden>
+      <div class="account-signed-in-head">
+        <div class="account-avatar" id="accountAvatar"></div>
+        <div class="account-signed-in-meta">
+          <h3 id="accountName"></h3>
+          <p id="accountEmail"></p>
+        </div>
+      </div>
+      <div class="account-details account-profile" id="accountDetailsSection">
+        <div class="account-details-header">
+          <span>Account details</span>
+          <button class="account-edit-link" type="button" id="accountEditBtn">Edit</button>
+        </div>
+        <strong id="accountDetailEmail"></strong>
+        <small>Customer account</small>
+        <label>Phone number</label>
+        <div class="account-detail-value">
+          <span id="accountPhoneDisplay"></span>
+        </div>
+        <input id="accountPhone" type="tel" autocomplete="tel" placeholder="e.g. 0917 123 4567" hidden disabled autocapitalize="off">
+        <label>Delivery address</label>
+        <div class="account-detail-value">
+          <span id="accountAddressDisplay"></span>
+        </div>
+        <textarea id="accountAddress" autocomplete="street-address" rows="3" placeholder="House/unit, street, barangay, city, province" hidden disabled autocapitalize="off"></textarea>
+        <button class="btn btn-outline account-submit" id="saveAccountDetailsBtn" type="button" hidden>Save details</button>
+      </div>
+      <div id="adminAction"></div>
+      <button class="btn btn-outline account-submit" id="signOutBtn" type="button">Sign Out</button>
+    </div>
+    <div class="admin-dashboard" id="adminDashboard" hidden>
+      <div class="admin-dashboard-head">
+        <div><span class="eyebrow">Store management</span><h3>Admin Dashboard</h3></div>
+        <button type="button" class="admin-back" id="adminBackBtn">&larr; Account</button>
+      </div>
+      <div class="admin-section-tabs" role="tablist" aria-label="Admin dashboard sections">
+        <button class="admin-section-tab active" type="button" role="tab" aria-selected="true" aria-controls="adminSettingsPanel" data-admin-section="settings">Shop Settings</button>
+        <button class="admin-section-tab" type="button" role="tab" aria-selected="false" aria-controls="adminOrdersPanel" data-admin-section="orders">Customer Orders</button>
+        <button class="admin-section-tab" type="button" role="tab" aria-selected="false" aria-controls="adminProductsPanel" data-admin-section="products">Store Items</button>
+      </div>
+      <section class="admin-section-panel" id="adminSettingsPanel" data-admin-panel="settings" role="tabpanel">
+        <form class="admin-settings" id="adminSettingsForm">
+          <label for="adminShopName">Shop name</label>
+          <input id="adminShopName" required>
+          <label for="adminHeroText">Hero message</label>
+          <input id="adminHeroText" required>
+          <button class="btn btn-outline" type="submit">Save Shop Text</button>
+        </form>
+        <form class="admin-settings admin-sale-settings" id="adminSaleForm">
+          <div class="admin-setting-heading"><span class="eyebrow">Storewide sale</span><p>Discount every item automatically until the selected end time.</p></div>
+          <label for="adminSaleDiscount">Discount (%)</label>
+          <input id="adminSaleDiscount" type="number" min="1" max="100" step="1" placeholder="e.g. 40" required>
+          <label for="adminSaleEnd">Sale ends</label>
+          <input id="adminSaleEnd" type="datetime-local" required>
+          <button class="btn btn-outline" type="submit">Start / Update Sale</button>
+          <button class="admin-clear-sale" id="adminClearSaleBtn" type="button">End Sale Now</button>
+        </form>
+        <form class="admin-settings" id="adminPaymentForm">
+          <div class="admin-setting-heading"><span class="eyebrow">Payment settings</span><p>Details shown to customers choosing GCash.</p></div>
+          <label for="adminGcashNumber">GCash number</label>
+          <input id="adminGcashNumber" type="tel" placeholder="e.g. 0917 123 4567" required>
+          <label for="adminPaymentEmail">Payment email</label>
+          <input id="adminPaymentEmail" type="email" placeholder="you@gmail.com" required>
+          <label class="admin-payment-qr" for="adminGcashQr">GCash QR code<input id="adminGcashQr" type="file" accept="image/*"><small>Upload your GCash QR image. Leave empty to keep the current QR code.</small></label>
+          <button class="btn btn-outline" type="submit">Save Payment Details</button>
+        </form>
+      </section>
+      <section class="admin-section-panel" id="adminOrdersPanel" data-admin-panel="orders" role="tabpanel" hidden>
+        <div class="admin-orders-section">
+          <div class="admin-orders-title"><span class="eyebrow">Customer orders</span><p>Approve an order to notify the buyer that it is being processed.</p></div>
+          <div class="admin-orders" id="adminOrders"></div>
+        </div>
+      </section>
+      <section class="admin-section-panel" id="adminProductsPanel" data-admin-panel="products" role="tabpanel" hidden>
+        <div class="admin-products" id="adminProducts"></div>
+      </section>
+    </div>
+  </section>
+</div>
+
+<!-- CHECKOUT DETAILS -->
+<div class="checkout-overlay" id="checkoutOverlay" aria-hidden="true">
+  <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <button class="account-close" id="checkoutClose" type="button" aria-label="Close checkout">&times;</button>
+    <span class="eyebrow">Delivery details</span>
+    <h2 id="checkoutTitle">Complete your order</h2>
+    <p class="account-intro">These details are saved securely in this browser for your next checkout.</p>
+    <form class="account-form" id="checkoutForm">
+      <label for="checkoutName">Full name</label>
+      <input id="checkoutName" type="text" autocomplete="name" required>
+      <label for="checkoutPhone">Phone number</label>
+      <input id="checkoutPhone" type="tel" autocomplete="tel" placeholder="e.g. 0917 123 4567" required>
+      <label for="checkoutAddress">Delivery address</label>
+      <textarea id="checkoutAddress" autocomplete="street-address" placeholder="House/unit, street, barangay, city, province" required></textarea>
+      <fieldset class="payment-methods">
+        <legend>Payment method</legend>
+        <label><input type="radio" name="paymentMethod" value="cod" checked> Cash on Delivery</label>
+        <label><input type="radio" name="paymentMethod" value="gcash"> GCash</label>
+      </fieldset>
+      <div class="gcash-details" id="gcashDetails" hidden></div>
+      <div class="checkout-total-line"><span>Order total</span><strong id="checkoutOrderTotal">₱0.00</strong></div>
+      <button class="btn btn-gold account-submit" type="submit">Place Order</button>
+    </form>
+  </section>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-inner reveal is-visible">
+      <div class="hero-copy">
+        <span class="eyebrow">Scent. Style. Signature.</span>
+        <h1 id="heroTitle">Scent for the <span>hours</span><br>after dark</h1>
+        <p>Every G&amp;J fragrance is built like a piece of music — a top note that opens the evening, a heart that holds it, a base that lingers after you've gone.</p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" onclick="document.getElementById('shop').scrollIntoView()">Shop the House</button>
+          <button class="btn btn-outline" onclick="document.getElementById('collections').scrollIntoView()">Explore Collections</button>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img class="hero-bottle" src="Hero.png" alt="G&amp;J Perfume bottle">
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="line"></span>Scroll</div>
+</header>
+
+<!-- CATEGORIES -->
+<section class="section" id="collections">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Six Wardrobes of Scent</span>
+      <h2>Find your register</h2>
+    </div>
+    <div class="cat-carousel reveal">
+      <button class="cat-carousel-btn" id="categoryPrev" type="button" aria-label="Previous collection">←</button>
+      <div class="cat-grid" id="catGrid"></div>
+      <button class="cat-carousel-btn" id="categoryNext" type="button" aria-label="Next collection">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" id="shop">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Collection</span>
+      <h2>Eight fragrances, eight hours</h2>
+      <p>Each bottle is named for the moment it was composed to meet. Filter by mood, or let the notes guide you.</p>
+    </div>
+    <div class="filter-bar reveal">
+      <div class="filter-group" id="filterGroup">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="women">Women's</button>
+        <button class="chip" data-filter="men">Men's</button>
+        <button class="chip" data-filter="unisex">Unisex</button>
+      </div>
+      <select class="sort-select" id="sortSelect">
+        <option value="featured">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="rating">Best Rated</option>
+        <option value="newest">Newest</option>
+      </select>
+    </div>
+    <div class="product-grid reveal" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">The House Promise</span>
+      <h2>Why G&amp;J</h2>
+    </div>
+  </div>
+  <div class="why-grid reveal" id="whyGrid"></div>
+</section>
+
+<!-- OFFER BANNER -->
+<section class="offer-banner reveal" id="offerBanner" hidden>
+  <div class="container">
+    <span class="eyebrow" id="saleEyebrow">Storewide Sale</span>
+    <h2 id="saleTitle">Save on every fragrance</h2>
+    <p id="saleDescription">A limited-time offer. Ends when the clock does.</p>
+    <div class="countdown" id="countdown">
+      <div class="count-box"><span class="num" id="cdDays">02</span><span class="lbl">Days</span></div>
+      <div class="count-box"><span class="num" id="cdHours">00</span><span class="lbl">Hours</span></div>
+      <div class="count-box"><span class="num" id="cdMins">00</span><span class="lbl">Minutes</span></div>
+      <div class="count-box"><span class="num" id="cdSecs">00</span><span class="lbl">Seconds</span></div>
+    </div>
+    <button class="btn btn-gold" onclick="document.getElementById('shop').scrollIntoView()">Shop the Sale</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo footer-logo"><img src="logo.jpeg" alt="G&amp;J Perfume" class="logo-img footer-logo-img"></a>
+        <p>A niche perfume house composing fragrance around the perfumer's pyramid — top, heart, and base — for the hours after dark. Pindutin mo nalang icon sa baba pag may tanong ka ina ka</p>
+        <div class="social-row">
+          <a href="tel:+639702281283" aria-label="Phone"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.11-.21c1.21.49 2.53.76 3.9.76a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1C9.16 22 2 14.84 2 6.5A1 1 0 0 1 3 5.5H6.5a1 1 0 0 1 1 1c0 1.37.27 2.69.76 3.9.15.4.06.85-.21 1.11l-2.43 2.28z"/></svg></a>
+          <a href="https://www.facebook.com/share/14i4hfraGeh/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v2H7v3h2v9h3v-9h2.5L15 9h-3V7a1 1 0 0 1 1-1h2z"/></svg></a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gjperfume@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email G&amp;J Perfume on Gmail"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-11z" fill="none"/><path d="M21 6.5l-9 6-9-6"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Customer Service</h5>
+        <ul>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gjperfume@gmail.com" target="_blank" rel="noopener noreferrer">gjperfume@gmail.com</a></li>
+          <li>+63 970 228 1283</li>
+          <li>Montalban, Rizal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 G&amp;J Perfume. All rights reserved.</span>
+      <span>Crafted for the hours after dark.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>Your Bag</h3>
+    <button class="cart-close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-tabs">
+    <button class="cart-tab active" type="button" data-tab="bag">Your Bag</button>
+    <button class="cart-tab" type="button" data-tab="orders">Your Orders</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-coupon">
+      <input type="text" placeholder="Coupon code" id="couponInput">
+      <button id="couponApply">Apply</button>
+    </div>
+    <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">₱0.00</span></div>
+    <div class="cart-total-row"><span>Shipping</span><span id="cartShipping">₱0.00</span></div>
+    <div class="cart-total-row grand"><span>Total</span><span id="cartTotal">₱0.00</span></div>
+    <button class="btn btn-gold" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>
+</button>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/639702281283" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c0 3 2.5 5.5 5.5 5.5"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="data.js"></script>
+<script src="main.js?v=20260730-cancel-order"></script>
+</body>
+</html>
